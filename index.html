@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Bacha ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: Arial;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 70px;
+            font-size: 36px;
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 22px;
+            padding: 10px;
+            white-space: pre-line;
+        }
+
+        /* ❤️ hearts */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        /* 💖 floating names */
+        .name {
+            position: absolute;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            animation: floatName linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        @keyframes floatName {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Bacha ❤️</h1>
+
+<p id="msg"></p>
+
+<script>
+
+// 💖 Message
+let text = "I love you bacha ❤️\n\n" +
+"I love you zindagi 💖\n" +
+"I love you zovaa 💫\n" +
+"I love you jigra ❤️\n" +
+"I love you meri puri kayanat 🌙\n\n" +
+"I love you so much bacha, you are my jana jigar 💕\n" +
+"Mujhse galti ho gayi… please maaf kar dena, sorry for everything 😔\n\n" +
+"Lagas wandit panis zovas 💖\n" +
+"Meri zindagi, meri jaan, mera sab kuch… love you truck bhar bhar ke ❤️\n\n" +
+"Muu zovaa jaldi aata hu… bas tu naraz mat ho bacha 😊";
+
+// ✨ typing effect
+let i = 0;
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+// ❤️ hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// 💖 floating name
+function createName() {
+    const name = document.createElement("div");
+    name.classList.add("name");
+    name.innerHTML = "Kamran ❤️ Sadia";
+
+    name.style.left = Math.random() * 100 + "vw";
+    name.style.fontSize = (16 + Math.random() * 10) + "px";
+    name.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    document.body.appendChild(name);
+
+    setTimeout(() => name.remove(), 7000);
+}
+setInterval(createName, 1200);
+
+// 🎁 popup
+setTimeout(() => {
+    alert("I love you bacha ❤️ Please naraz mat ho 😔");
+}, 4000);
+
+</script>
+
+</body>
+</html>
